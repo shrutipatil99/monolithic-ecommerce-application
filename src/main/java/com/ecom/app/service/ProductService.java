@@ -23,7 +23,7 @@ public class ProductService {
 	
 	public ProductResponse createProduct(ProductRequest productRequest) {
 		Product product = new Product();
-		UpdateProductFromRequest(product,productRequest);
+		updateProductFromRequest(product,productRequest);
 		Product saveProduct = productRepository.save(product);
 		return maptoProductResponse(saveProduct);
 	}
@@ -42,7 +42,7 @@ public class ProductService {
 		return response;
 	}
 
-	private void UpdateProductFromRequest(Product product, ProductRequest productRequest) {
+	private void updateProductFromRequest(Product product, ProductRequest productRequest) {
 		product.setName(productRequest.getName());
 		product.setPrice(productRequest.getPrice());
 		product.setDescription(productRequest.getDescription());
@@ -62,7 +62,7 @@ public class ProductService {
 	
 	public Optional<ProductResponse> updateProduct(Long id, ProductRequest productRequest) {
 		return productRepository.findById(id) .map(existingProduct -> {
-			UpdateProductFromRequest(existingProduct, productRequest);
+			updateProductFromRequest(existingProduct, productRequest);
 			Product saveProduct = productRepository.save(existingProduct);
 			return maptoProductResponse(saveProduct);
 		});

@@ -55,7 +55,7 @@ public class UserController {
 		@PostMapping
 		public ResponseEntity<String> createUser(@RequestBody UserRequest userRequest){
 			userService.addUser(userRequest);
-			return ResponseEntity.ok("User Added sucessfully");
+			return ResponseEntity.ok("User Added successfully");
 		}
 		
 		
@@ -65,7 +65,7 @@ public class UserController {
 			
 			boolean updated = userService.updateUser(id, updateUserRequest);
 			if(updated) {
-				return ResponseEntity.ok("User Updated sucessfully");
+				return ResponseEntity.ok("User Updated successfully");
 			}
 					return ResponseEntity.notFound().build();
 		}
