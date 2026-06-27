@@ -64,8 +64,9 @@ public class UserController {
 		public ResponseEntity<String> updateUser(@PathVariable Long id, @RequestBody UserRequest updateUserRequest){			//springboot doing greate job here just adding this anitotion @RequestBody which sending json and auotomatically convereted under user object type  
 			
 			boolean updated = userService.updateUser(id, updateUserRequest);
-			if(updated)
+			if(updated) {
 				return ResponseEntity.ok("User Updated sucessfully");
+			}
 					return ResponseEntity.notFound().build();
 		}
 		
